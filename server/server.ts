@@ -5,6 +5,8 @@ import session from 'express-session';
 import connectDB from './configs/db.js';
 import MongoStore from 'connect-mongo';
 
+import AuthRouter from './routes/AuthRoutes.js';
+
 declare module 'express-session' {
   interface SessionData {
     isLoggedIn: boolean;
@@ -48,6 +50,8 @@ app.use(session({
     collectionName: "sessions"
   })
 }))
+
+app.use('/api/auth', AuthRouter)
 
 app.get('/', (req: Request, res: Response) => {
   res.send('Server is Live!');
