@@ -2,10 +2,9 @@
   "compilerOptions": {
     "rootDir": "./",
     "outDir": "./dist",
-
     "module": "nodenext",
     "target": "ES2020",
-    "moduleResolution" : "nodenext",
+    "moduleResolution": "nodenext",
     "types": [],
     "sourceMap": true,
     "declaration": true,
@@ -20,10 +19,10 @@
     "moduleDetection": "force",
     "skipLibCheck": true,
   },
-  "include" : [
-    "./**/*/*.ts"
+  "include": [
+    "**/*.ts"
   ],
-  "exclude" : [
+  "exclude": [
     "node_modules"
   ]
 }
