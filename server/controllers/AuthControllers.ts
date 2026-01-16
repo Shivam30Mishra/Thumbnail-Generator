@@ -76,3 +76,44 @@ export const loginUser = async (req : Request , res : Response) => {
   }
 }
 
+// controllers for logout
+export const logoutUser = async (req : Request , res : Response) => {
+   req.session.destroy((err) => {
+    if(err){
+      return res.status(500).json({ message : "Failed to logout"})
+    }
+    res.clearCookie("connect.sid")
+    return res.status(200).json({ message : "User logged out successfully"})
+   })
+}
+
+// controllers for user verify
+export const verifyUser = async (req : Request, res : Response) => {
+  try {
+    const { userId } = req.session;
+    if(!userId){
+      return res.status(401).json({
+        message : "User not logged in"
+      })
+    }
+    const user = await UserModel.findById(userId)
+    if(!user){
+      return res.status(401).json({
+        message : "user not found"
+      })
+    }
+    return res.status(200).json({
+      message : "User verified successfully",
+      user : {
+        name : user.name,
+        email : user.email,
+        _id : user._id.toString()
+      }
+    })
+  }catch(error : any){
+    return res.json({
+      message : "Failed to verify user",
+      error : error.message
+    })
+  }
+}
